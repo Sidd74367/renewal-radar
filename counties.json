@@ -1,29 +1,51 @@
 [
   {
-    "id": "tulsa", "name": "Tulsa County", "state": "OK",
-    "known_products": ["Front Desk"],
+    "id": "tulsa",
+    "name": "Tulsa County",
+    "state": "OK",
+    "known_products": [
+      "Front Desk"
+    ],
     "known_products_note": "Front Desk announced by Just Appraised staff on LinkedIn; no public contract found yet",
-    "docs": ["https://www2.tulsacounty.org/media/tsknucs0/assessor-just-appraised-inc-cmf-20260456.pdf"],
+    "docs": [
+      "https://www2.tulsacounty.org/media/tsknucs0/assessor-just-appraised-inc-cmf-20260456.pdf"
+    ],
     "news_query": "Tulsa County Assessor"
   },
   {
-    "id": "okc", "name": "Oklahoma County", "state": "OK",
+    "id": "okc",
+    "name": "Oklahoma County",
+    "state": "OK",
     "legistar_client": "oklahomacounty",
-    "docs": [],
-    "news_query": "Oklahoma County Assessor"
+    "docs": [
+      "https://oklahomacounty.legistar.com/LegislationDetail.aspx?GUID=B78AA291-EBC5-4157-9AD2-807EDA276E38&ID=7405054&Options=&Search=",
+      "https://oklahomacounty.legistar.com/LegislationDetail.aspx?From=RSS&ID=7405055&GUID=1D11CAC0-B497-4D55-98DE-842300221B63"
+    ],
+    "news_query": "Oklahoma County Assessor",
+    "note": "The Legistar API may refuse requests without a token; the two agenda pages above are the FY25-26 renewals."
   },
   {
-    "id": "santafe", "name": "Santa Fe County", "state": "NM",
-    "docs": ["https://www.santafecountynm.gov/documents/sunshine_contracts/2022-0072-AO_Amendment_5_Just_Appraised_Fully_Executed.pdf"],
+    "id": "santafe",
+    "name": "Santa Fe County",
+    "state": "NM",
+    "docs": [
+      "https://www.santafecountynm.gov/documents/sunshine_contracts/2022-0072-AO_Amendment_5_Just_Appraised_Fully_Executed.pdf"
+    ],
     "news_query": "Santa Fe County Assessor"
   },
   {
-    "id": "kern", "name": "Kern County", "state": "CA",
-    "docs": ["https://itsapps.kerncounty.com/clerk/minutes/bosagenda/2592472/2592486/2592491/2592638/2592640/2592640.1.pdf"],
+    "id": "kern",
+    "name": "Kern County",
+    "state": "CA",
+    "docs": [
+      "https://itsapps.kerncounty.com/clerk/minutes/bosagenda/2592472/2592486/2592491/2592638/2592640/2592640.1.pdf"
+    ],
     "news_query": "Kern County Assessor-Recorder"
   },
   {
-    "id": "humboldt", "name": "Humboldt County", "state": "CA",
+    "id": "humboldt",
+    "name": "Humboldt County",
+    "state": "CA",
     "docs": [
       "https://lostcoastoutpost.com/loco-media/loco-media/agendizer/attachment/19769/0.pdf",
       "https://lostcoastoutpost.com/loco-media/loco-media/agendizer/attachment/19770/1.pdf"
@@ -31,18 +53,32 @@
     "news_query": "Humboldt County Assessor"
   },
   {
-    "id": "fauquier", "name": "Fauquier County", "state": "VA",
-    "docs": ["https://pubapp.fauquiercounty.gov/documents/departments/Procurement/AwardedContracts/JustAppraisedSAAS.pdf"],
+    "id": "fauquier",
+    "name": "Fauquier County",
+    "state": "VA",
+    "docs": [
+      "https://pubapp.fauquiercounty.gov/documents/departments/Procurement/AwardedContracts/JustAppraisedSAAS.pdf"
+    ],
     "news_query": "Fauquier County Commissioner of the Revenue"
   },
   {
-    "id": "cherokee", "name": "Cherokee County", "state": "GA",
-    "docs": ["https://civiciq.com/public-contract/26215435-7076-483d-a92f-62f1069f0370"],
+    "id": "cherokee",
+    "name": "Cherokee County",
+    "state": "GA",
+    "docs": [
+      "https://civiciq.com/public-contract/26215435-7076-483d-a92f-62f1069f0370",
+      "https://www.cherokeecountyga.gov/Communications/media.php?storyID=201"
+    ],
     "news_query": "Cherokee County Georgia tax assessor"
   },
   {
-    "id": "white", "name": "White County", "state": "GA",
-    "docs": ["https://www.whitecountyga.gov/DocumentCenter/View/3638/July-8-Regular-Meeting-Minutespdf"],
-    "news_query": "White County Georgia tax assessors"
+    "id": "white",
+    "name": "White County",
+    "state": "GA",
+    "docs": [
+      "https://www.whitecountyga.gov/DocumentCenter/View/3638/July-8-Regular-Meeting-Minutespdf"
+    ],
+    "news_query": "White County Georgia tax assessors",
+    "note": "Source is meeting minutes, not a contract. Watch for risk signals."
   }
 ]
