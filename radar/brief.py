@@ -43,7 +43,7 @@ Recent news headlines:
 
 def write_brief(c: dict, headlines: list[dict], engine: str) -> dict:
     facts = {k: c.get(k) for k in ("name", "state", "products", "gaps", "annual_estimate", "total_value", "term_end", "auto_renews",
-                                    "notice_deadline", "days_to_decision", "status", "contact", "risk")}
+                                    "deadline_date", "days_to_decision", "status", "contact", "risk")}
     prompt = PROMPT.format(vendor=VENDOR, products=json.dumps(PRODUCTS), facts=json.dumps(facts, indent=2),
                            news="\n".join(f"- {h['title']} ({h['date']})" for h in headlines) or "- none found")
     return ask_json(prompt, engine)

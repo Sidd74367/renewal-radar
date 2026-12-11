@@ -24,7 +24,7 @@ import requests
 from . import VENDOR
 
 CACHE = Path("cache/docs")
-UA = {"User-Agent": "renewal-radar/0.1 (public-records research demo)"}
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
 LEGISTAR = "https://webapi.legistar.com/v1/{client}"
 
 
@@ -57,8 +57,14 @@ def _cached_get(url: str) -> bytes:
     path = CACHE / hashlib.sha1(url.encode()).hexdigest()
     if path.exists():
         return path.read_bytes()
-    r = requests.get(url, headers=UA, timeout=60)
-    r.raise_for_status()
+    for attempt in (1, 2):  # some county sites are slow or flaky: retry once
+        try:
+            r = requests.get(url, headers=UA, timeout=60)
+            r.raise_for_status()
+            break
+        except requests.RequestException:
+            if attempt == 2:
+                raise
     path.write_bytes(r.content)
     return r.content
 
@@ -86,24 +92,16 @@ def legistar_docs(county: dict) -> list[Doc]:
     if token:
         params["token"] = token
     try:
-        r = requests.get(f"{base}/matters", params=params, headers=UA, timeout=60)
-        r.raise_for_status()
-        matters = r.json()
-    except Exception as e:  # API down, token required, or not JSON: fall back to seed links
-        print(f"  ! {county['name']}: Legistar search failed ({e})")
+        matters = requests.get(f"{base}/matters", params=params, headers=UA, timeout=60).json()
+    except Exception as e:  # some clients require a token; fall back to seed links
+        print(f"  ! {county['name']}: Legistar search unavailable ({e}); using seed links")
         return []
     docs = []
     for m in matters:
         title = m.get("MatterTitle", "")
         body = f"{title}\nFile: {m.get('MatterFile')}\nIntroduced: {m.get('MatterIntroDate')}\nStatus: {m.get('MatterStatusName')}"
         docs.append(Doc(county["id"], f"https://{client}.legistar.com/LegislationDetail.aspx?ID={m['MatterId']}&GUID={m.get('MatterGuid','')}", title, body))
-        try:
-            r = requests.get(f"{base}/matters/{m['MatterId']}/attachments", params={"token": token} if token else None, headers=UA, timeout=60)
-            r.raise_for_status()
-            atts = r.json()
-        except Exception as e:
-            print(f"  ! {county['name']}: could not list attachments for matter {m['MatterId']} ({e})")
-            continue
+        atts = requests.get(f"{base}/matters/{m['MatterId']}/attachments", params={"token": token} if token else None, headers=UA, timeout=60).json()
         for a in atts:
             link = a.get("MatterAttachmentHyperlink")
             if link:

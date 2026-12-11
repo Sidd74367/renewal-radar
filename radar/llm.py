@@ -32,26 +32,17 @@ def _parse_json(text: str):
 
 
 def _claude_code(prompt: str) -> str:
-    exe = shutil.which("claude")
-    if not exe:
+    if not shutil.which("claude"):
         raise SystemExit("Claude Code isn't on your PATH. Install it, or run with --engine api.")
     if os.getenv("ANTHROPIC_API_KEY"):
         print("  note: ANTHROPIC_API_KEY is set, so Claude Code will bill the API, not your subscription.")
-    # The prompt goes in on stdin: long documents overflow Windows' ~32k command-line limit.
-    out = subprocess.run([exe, "-p", "--output-format", "json"], input=prompt, capture_output=True,
-                         text=True, encoding="utf-8", errors="replace", timeout=600)
+    out = subprocess.run(["claude", "-p", prompt, "--output-format", "json"], capture_output=True, text=True, timeout=600)
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr[-2000:])
     try:
-        reply = json.loads(out.stdout)
-    except json.JSONDecodeError:
-        reply = None
-    if out.returncode != 0 or (isinstance(reply, dict) and reply.get("is_error")):
-        # headless mode reports errors in the JSON on stdout, not on stderr
-        msg = (reply or {}).get("result") if isinstance(reply, dict) else None
-        msg = msg or out.stderr.strip() or out.stdout.strip() or f"exit code {out.returncode}"
-        if "authenticate" in msg.lower() or "login" in msg.lower():
-            raise SystemExit(f"Claude Code isn't signed in: {msg}")
-        raise RuntimeError(msg[-2000:])
-    return reply["result"] if isinstance(reply, dict) and "result" in reply else out.stdout
+        return json.loads(out.stdout)["result"]
+    except (json.JSONDecodeError, KeyError):
+        return out.stdout
 
 
 def _api(prompt: str) -> str:
