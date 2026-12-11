@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renewal radar: Just Appraised demo</title>
+<meta name="claude:search" content="A sales tool demo that tracks software contract renewals for eight county assessor offices, built from public board documents. Each county shows its products, annual value, days until the next renewal decision and a status flag; clicking a county opens a one-page account brief with talking points and sources. Looks like a renewal calendar or account-planning dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sales desk's morning briefing, calm and exact.
+   IDEA: a runway board — each county's runway until its next renewal decision.
+   PICTURE: one bar per county from today to its decision date, notice deadlines ticked.
+   COLOUR and TYPE: white ground, warm ink, one committed orange; Manrope titles, Inter body.
+   LAYOUT: finding as title, four figures, the runway board, product gaps, then each brief on click. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#1f1a16,#f4ede6);--mute:light-dark(#6b625b,#b3a99f);--line:light-dark(#ece6e0,#2e2722);--soft:light-dark(#fbf6f1,#201a16);--or:#f26522;--orTint:light-dark(#fde9dd,#3a2316);--risk:light-dark(#c4302b,#ff6b5e);--chk:light-dark(#8a5a00,#f2b544)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.small{font-size:13px;color:var(--mute)}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:clamp(24px,3vw,40px) 0 4px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--mute);font-size:14px;margin-bottom:18px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--or)}
+header h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;max-width:22ch}
+.lede{max-width:68ch;margin:14px 0 0;color:var(--mute)}
+.demo{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:999px;background:var(--orTint);font-size:13px;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.intro{font-size:clamp(22px,2.6vw,30px);font-weight:800;max-width:40ch}
+.intro2{margin:8px 0 0;color:var(--mute)}
+.fig1{border-top:3px solid var(--ink);padding-top:10px}
+.fig1 b{display:block;font:800 clamp(26px,3.4vw,40px)/1 Manrope,sans-serif}
+.fig1 span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="wrap">
+<header>
+  <h1 class="intro">Renewal radar: when each Just Appraised customer next decides to renew, read from its public board documents.</h1>
+  <p class="intro2">A demo on 8 existing customers, built by Siddharth Capoor. Click any county for its account brief.</p>
+</header>
+</div>
+
+<style>
+.board{margin-top:28px}
+.axis,.row{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,3fr) 120px;gap:16px;align-items:center}
+.axis{font-size:12px;color:var(--mute);padding:0 0 6px;border-bottom:1px solid var(--line)}
+.ticks{position:relative;height:18px}
+.ticks i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.row{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;cursor:pointer;min-height:64px}
+.row:hover,.row:focus-visible{background:var(--soft);outline:none}
+.row:focus-visible{box-shadow:inset 3px 0 0 var(--or)}
+.nm b{display:block;font-weight:600}
+.nm span{font-size:13px;color:var(--mute)}
+.track{position:relative;height:30px}
+.bar{position:absolute;top:8px;height:14px;left:0;border-radius:0 7px 7px 0;background:var(--line)}
+.bar.due{background:var(--or)}.bar.ok{background:light-dark(#d9cfc6,#4a3f37)}
+.tick{position:absolute;top:2px;width:2px;height:26px;background:var(--ink)}
+.lab{position:absolute;top:6px;font-size:13px;white-space:nowrap;padding-left:8px}
+.none{position:absolute;top:5px;left:0;font-size:13px;color:var(--mute)}
+.st{justify-self:end;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st.due{background:var(--orTint)}.st.ok{color:var(--mute)}.st.check{color:var(--chk);border:1px solid currentColor}.st.risk{color:#fff;background:var(--risk)}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+@media(max-width:640px){.track{height:50px}.lab{left:0!important;top:28px;padding-left:0}.axis{display:none}.row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.track{grid-column:1/-1;grid-row:2}.st{grid-row:1;grid-column:2}}
+</style>
+<div class="wrap board">
+  <h2 style="font-size:24px;margin-bottom:14px">Runway to each renewal decision</h2>
+  <div class="axis"><span>County</span><div class="ticks" id="ticks"></div><span style="text-align:right">Status</span></div>
+  <div id="rows"></div>
+  <div class="key"><span><i style="background:var(--or)"></i>Decision within 9 months</span><span><i style="background:light-dark(#d9cfc6,#4a3f37)"></i>Later</span><span><i style="background:var(--ink);width:2px;height:12px"></i>Notice or approval deadline</span></div>
+  <p class="small" style="margin-top:10px">Every figure checked by hand against its source on <span id="asof"></span>. The same pipeline works for counties that aren’t customers yet.</p>
+</div>
+
+<style>
+.gaps{margin-top:48px}
+.gaps table{width:100%;border-collapse:collapse;font-size:15px}
+.gaps th,.gaps td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+.gaps th:first-child,.gaps td:first-child{text-align:left}
+.gaps thead th{font-size:13px;color:var(--mute);font-weight:500}
+.has{color:var(--ink);font-weight:600}.gap{color:var(--or);font-weight:600}
+.gaps p{max-width:70ch}
+</style>
+<div class="wrap gaps">
+  <h2 style="font-size:24px">Where each county could grow</h2>
+  <p class="small" style="font-size:15px">Owned products from the public record. “Pitch” marks the product the brief suggests next.</p>
+  <div class="scroll"><table class="stack" id="gaps"></table></div>
+</div>
+
+<style>
+footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line)}
+footer p{max-width:75ch;font-size:14px;color:var(--mute);margin:6px 0}
+#drawer{position:fixed;inset:0;display:none;z-index:9}
+#drawer.on{display:block}
+.scrim{position:absolute;inset:0;background:rgba(20,14,10,.45)}
+.panel{position:absolute;top:0;right:0;height:100%;width:min(560px,100%);background:var(--bg);overflow-y:auto;padding:28px clamp(18px,3vw,36px) 40px;box-shadow:-12px 0 40px rgba(0,0,0,.2);animation:slide .25s ease-out}
+@keyframes slide{from{transform:translateX(40px);opacity:.4}}
+.close{float:right;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;cursor:pointer}
+.panel h2{font-size:30px;font-weight:800;margin:4px 0 6px}
+.panel h3{font-size:16px;margin:22px 0 8px}
+.kv{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.pitch{background:var(--orTint);border-radius:12px;padding:14px 16px;margin-top:10px}
+.panel ul{padding-left:20px;margin:6px 0}
+.panel li{margin:4px 0}
+.src a{color:var(--ink);overflow-wrap:anywhere}
+</style>
+<div class="wrap">
+<footer>
+  <p><b style="color:var(--ink)">How it was made.</b> A Python script searches county board agendas for Just Appraised, has Claude read each contract into fixed fields (product, value, term, notice clause), works out the deadlines and gaps, then writes a brief per county and a Salesforce-ready file. For this demo every figure was checked by hand against the linked source.</p>
+  <p>Days update to today's date each time the page opens. Annual values are what each public document shows; some products (like Tulsa's Front Desk) were announced but have no public contract yet.</p>
+  <p>Built by Siddharth Capoor as an application demo. Not affiliated with Just Appraised.</p>
+</footer>
+</div>
+
+<div id="drawer" role="dialog" aria-modal="true" aria-labelledby="bt"><div class="scrim" data-x></div><div class="panel" id="panel"></div></div>
+
+<script src="data.js"></script>
+<script>
+{
+const D=window.RADAR||[
+{id:'tulsa',n:'Tulsa County',s:'OK',p:['Deeds','Front Desk'],v:122624,vt:'$122,624 a year (Deeds, up to 36,000 documents)',dec:'2027-06-30',decL:'Term ends Jun 30, 2027',note:'2027-03-15',noteL:'Board approval (last renewal approved Mar 16, 2026)',who:'John A. Wright, County Assessor (elected)',since:'Feb 7, 2022; renewed every year',sys:'Not stated in the documents',sig:['Valuation notices land in January and February, the season local press calls the “Great Homeowner Freakout”.','Front Desk added in 2026, announced by a Just Appraised staff post on LinkedIn (no public contract found).'],pitch:'Appeals & valuation',why:'They already trust Deeds and just added Front Desk. Appeals is the next pain each spring when notices go out.',tp:['Five years of Deeds renewals with no gap: start the FY27-28 paperwork by February so it is on the March agenda.','Ask how many valuation appeals came in this spring and how they are tracked today.','Front Desk is new: check usage at 60 days before pitching anything else.'],src:[['Renewal memo, Mar 2026 (CMF 20260456)','https://www2.tulsacounty.org/media/tsknucs0/assessor-just-appraised-inc-cmf-20260456.pdf'],['Tulsa Flyer: how property taxes are set, Feb 2026','https://tulsaflyer.org/2026/02/06/government/post/how-oklahoma-property-taxes-are-calculated/'],['Value News: Tulsa County Assessor, Mar 2026','https://www.valuenews.com/property-assessments-news-article_6393']]},
+{id:'okc',n:'Oklahoma County',s:'OK',p:['Deeds','Portal & forms'],v:211365,vt:'$116,865 Deeds + $94,500 online filings (FY25-26)',dec:'2026-06-30',decL:'Last term found ended Jun 30, 2026',flag:'check',flagT:'Check renewal',who:'Larry Stein, County Assessor (elected)',since:'Annual contracts; latest found FY25-26',sys:'Not stated in the documents',sig:['No FY26-27 renewal found in search. The county runs Legistar, so the script can query it directly to confirm.','For 2026 the senior assessment freeze income limit rose to $99,000, widening who can file.'],pitch:'Front Desk',why:'More eligible seniors means more calls and filings before the March 15 deadline. Front Desk answers them from the office’s own rules.',tp:['First, confirm the FY26-27 renewal was approved and record it in Salesforce.','Two products and the largest annual value in this demo: worth an executive check-in.','Lead with filing season: Front Desk live before January.'],src:[['Legistar 2025-1982: Deeds renewal','https://oklahomacounty.legistar.com/LegislationDetail.aspx?GUID=B78AA291-EBC5-4157-9AD2-807EDA276E38&ID=7405054&Options=&Search='],['Legistar 2025-1983: online filings renewal','https://oklahomacounty.legistar.com/LegislationDetail.aspx?From=RSS&ID=7405055&GUID=1D11CAC0-B497-4D55-98DE-842300221B63'],['Assessor release on the 2026 senior freeze','https://oklahomacounty.org/news/articleid/386/merry-christmas-%C2%A0increased-property-tax-savings-for-2026']]},
+{id:'santafe',n:'Santa Fe County',s:'NM',p:['Deeds'],v:43620,vt:'$43,620 a year; rises 5% each renewal',dec:'2027-06-30',decL:'Auto-renews Jul 1, 2027',note:'2027-05-01',noteL:'Last day either side can give 60-day notice',who:'Isaiah Romero, County Assessor',since:'Dec 2021; Amendment No. 5 effective Jul 1, 2026',sys:'Data shared by FTP folder (per order form)',sig:['Auto-renews yearly unless either side gives 60 days’ notice.','Next term at +5% would be about $45,800.'],pitch:'Front Desk',why:'Deeds-only for five years. A steady, auto-renewing account is the safest place to add a second product.',tp:['Bundle Front Desk into the July 2027 renewal so it rides the same approval.','Ask how the office handles phone and walk-in volume during protest season.','Confirm the 5% increase is expected, before May 1.'],src:[['Amendment No. 5 and Deeds order form, 2026','https://www.santafecountynm.gov/documents/sunshine_contracts/2022-0072-AO_Amendment_5_Just_Appraised_Fully_Executed.pdf']]},
+{id:'kern',n:'Kern County',s:'CA',p:['Deeds','Front Desk'],v:189800,vt:'$189,800 in FY26-27, then $182,300 a year (cap $554,400)',dec:'2027-08-08',decL:'Year 1 ends Aug 8, 2027',note:'2027-06-09',noteL:'60-day notice deadline',who:'Laura Avila, Assessor-Recorder',since:'Aug 9, 2022 (#445-2022); renewed Aug 9, 2026 to Aug 8, 2029',sys:'Deeds plus sales verification workflow',sig:['The 2026 renewal went to the board retroactively, because the renewal order form arrived late.','Front Desk added for the Assessor and Recorder, unlimited users; Deeds capacity 39,000 documents a year.'],pitch:'Appeals & valuation',why:'Kern just expanded to Front Desk. Of the core products, appeals and valuation is the one it doesn’t have yet.',tp:['Process fix: send the order form 90 days before Aug 9, so next year is not retroactive.','Track Front Desk adoption across both departments before the June notice date.','Ask how assessment appeals are logged today.'],src:[['Board letter, Sep 1, 2026: retroactive renewal and Front Desk','https://itsapps.kerncounty.com/clerk/minutes/bosagenda/2592472/2592486/2592491/2592638/2592640/2592640.1.pdf']]},
+{id:'humboldt',n:'Humboldt County',s:'CA',p:['Deeds'],v:43703,vt:'$131,108 over 3 years (about $43,700 a year), 2% yearly increase',dec:'2028-06-30',decL:'Term ends Jun 30, 2028; then renews yearly',who:'Assessor’s office (order form contact: Howard Lahaie)',since:'Jul 2023; renewed Jul 22, 2025',sys:'Megabyte Property Tax Software (MPTS)',sig:['The board approved the renewal to avoid a change-of-ownership backlog.','Integrated with Megabyte MPTS, a common system in smaller California counties.'],pitch:'Front Desk',why:'Locked in to 2028 and small-staffed. Front Desk saves the same people time on calls.',tp:['No renewal pressure: a good account for a Front Desk pilot or case study.','The Megabyte integration is a reference for other Megabyte counties.','Ask whether backlog has fallen since 2023 and use the number.'],src:[['Board item 25-855, Jul 22, 2025','https://lostcoastoutpost.com/loco-media/loco-media/agendizer/attachment/19769/0.pdf'],['Deeds order form, Jul 2025','https://lostcoastoutpost.com/loco-media/loco-media/agendizer/attachment/19770/1.pdf'],['Original agreement, Jul 2023','https://LostCoastOutpost.com/loco-media/loco-media/agendizer/attachment/7560/0.pdf']]},
+{id:'fauquier',n:'Fauquier County',s:'VA',p:['Appeals & valuation','Portal & forms'],v:30000,vt:'$30,000 a year (FY26-27 and FY27-28)',dec:'2028-06-30',decL:'Term three ends Jun 30, 2028; then renews yearly',note:'2028-05-01',noteL:'60-day notice deadline',who:'Order form contact: Eric Maybach',since:'Jun 30, 2022; Valuation order form Apr 1, 2025',sys:'CAMA integration, pull only',sig:['Bought Valuation (internal appeals and valuation tools with a taxpayer portal), not Deeds.','One-way CAMA integration: data is pulled, nothing written back.'],pitch:'Deeds',why:'The only account here without Deeds, Just Appraised’s core product. The relationship and integration already exist.',tp:['Ask how deeds and ownership changes are processed today.','Price Deeds to start Jul 1, 2027, alongside the next license fee.','Use Humboldt or Tulsa as references.'],src:[['Valuation order form and SOW, 2025','https://pubapp.fauquiercounty.gov/documents/departments/Procurement/AwardedContracts/JustAppraisedSAAS.pdf']]},
+{id:'cherokee',n:'Cherokee County',s:'GA',p:['Deeds'],v:56158,vt:'$168,475 over 3 years (about $56,200 a year)',dec:null,decL:'3-year extension from 2026; exact end date not in the public summary',flag:'check',flagT:'Confirm dates',who:'Steve Swindell, Chief Appraiser',since:'Original 5-year term, up to $259,000; extension on Apr 21, 2026 agenda',sys:'Not stated',sig:['Extension supports the Tax Assessor’s Mapping Department and timely completion of the tax digest.','Georgia county: Deeds may depend on GSCCCA deed access, the same issue now hurting White County.'],pitch:'Front Desk',why:'A fresh three-year commitment on Deeds alone: the relationship is secure, so there is room to add a second product.',tp:['Get the signed extension and record the real end date.','Check GSCCCA access is secure before it becomes a White County problem.','Pitch Front Desk once dates are confirmed.'],src:[['CivicIQ summary of Apr 21, 2026 agenda','https://civiciq.com/public-contract/26215435-7076-483d-a92f-62f1069f0370'],['County news: original 5-year agreement','https://www.cherokeecountyga.gov/Communications/media.php?storyID=201']]},
+{id:'white',n:'White County',s:'GA',p:['Deeds'],v:null,vt:'Not in the public record',dec:null,decL:'Contract dates not in the public record',flag:'risk',flagT:'At risk',who:'Bryan Payne, Chief Appraiser',since:'Contracted to speed deed processing for the tax digest',sys:'Deeds pulled from GSCCCA (now blocked)',sig:['Jul 8, 2026: the Clerk of Court denied Just Appraised access to GSCCCA.','Staff now download deeds by hand; minutes say this “greatly impacts the efficiency of the service”.'],pitch:'Save the account',why:'The product still works but with a manual step. If nothing changes, the value case weakens before renewal.',tp:['Customer success call this month: what would restore access?','Offer to automate the manual download step in the meantime.','Check every other Georgia Deeds customer for the same dependency.'],src:[['Board of Assessors minutes, Jul 8, 2026','https://www.whitecountyga.gov/DocumentCenter/View/3638/July-8-Regular-Meeting-Minutespdf']]}
+];
+const PRODS=['Deeds','Portal & forms','Appeals & valuation','Front Desk'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();const T=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const days=s=>Math.round((pd(s)-T)/864e5);
+const fmt=s=>pd(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const st=c=>c.flag?c.flag:(days(c.dec)<=270?'due':'ok');
+const stT=c=>c.flag?c.flagT:(st(c)==='due'?'Decision soon':'On track');
+document.getElementById('asof').textContent=T.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+const due=D.filter(c=>st(c)==='due'),att=D.filter(c=>c.flag),noFD=D.filter(c=>!c.p.includes('Front Desk'));
+const tot=D.reduce((a,c)=>a+(c.v||0),0);
+
+const start=T,end=new Date(2029,0,1),span=end-start;
+const pct=d=>Math.max(0,Math.min(100,(d-start)/span*100));
+const tk=[];for(let y=start.getFullYear();y<=2028;y++)for(const m of[0,6]){const d=new Date(y,m,1);if(d>start&&d<end)tk.push(d)}
+document.getElementById('ticks').innerHTML=tk.map(d=>`<i style="left:${pct(d)}%">${d.toLocaleDateString('en-US',{month:'short',year:'numeric'})}</i>`).join('');
+
+const order=[...D].sort((a,b)=>(a.flag==='risk'?-2:0)-(b.flag==='risk'?-2:0)||(a.dec?pd(a.dec):9e15)-(b.dec?pd(b.dec):9e15));
+document.getElementById('rows').innerHTML=order.map(c=>{
+  const s=st(c);let tr;
+  if(!c.dec)tr=`<span class="none">${esc(c.decL)}</span>`;
+  else{const d=days(c.dec);
+    if(d<0)tr=`<span class="none" style="color:var(--chk)">${esc(c.decL)} · ${-d} days ago</span>`;
+    else{const w=pct(pd(c.dec));const lab=`${fmt(c.dec)} · ${d} days`;
+      tr=`<span class="bar ${s}" style="width:${w}%"></span>`+(c.note&&days(c.note)>0?`<span class="tick" style="left:${pct(pd(c.note))}%" title="${esc(c.noteL)}"></span>`:'')+
+      `<span class="lab" style="left:${w}%">${esc(lab)}</span>`}}
+  return `<button class="row" data-id="${c.id}"><span class="nm"><b>${esc(c.n)}, ${esc(c.s)}</b><span>${esc(c.p.join(' · '))}</span></span><span class="track">${tr}</span><span class="st ${s}">${esc(stT(c))}</span></button>`}).join('');
+
+document.getElementById('gaps').innerHTML=`<thead><tr><th>County</th>${PRODS.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>`+D.map(c=>`<tr><td><b>${esc(c.n)}</b></td>${PRODS.map(p=>c.p.includes(p)?'<td class="has">Owns</td>':(c.pitch===p?'<td class="gap">Pitch</td>':'<td></td>')).join('')}</tr>`).join('')+'</tbody>';
+
+const dr=document.getElementById('drawer'),pn=document.getElementById('panel');let last=null;
+function open(id){const c=D.find(x=>x.id===id);if(!c)return;last=document.activeElement;
+  const nd=c.note&&days(c.note)>0?`<dt>Deadline</dt><dd>${esc(c.noteL)}: ${fmt(c.note)} (${days(c.note)} days)</dd>`:'';
+  const dd=c.dec?`${esc(c.decL)} (${days(c.dec)>=0?days(c.dec)+' days':(-days(c.dec))+' days ago'})`:esc(c.decL);
+  pn.innerHTML=`<button class="close" data-x aria-label="Close brief">✕</button>
+  <p class="small">Account brief · ${esc(c.s)}</p><h2 id="bt">${esc(c.n)}</h2><span class="st ${st(c)}" style="display:inline-block">${esc(stT(c))}</span>
+  <h3>Contract</h3><dl class="kv"><dt>Owns</dt><dd>${esc(c.p.join(', '))}</dd><dt>Value</dt><dd>${esc(c.vt)}</dd><dt>Decision</dt><dd>${dd}</dd>${nd}<dt>Customer since</dt><dd>${esc(c.since)}</dd><dt>Contact</dt><dd>${esc(c.who)}</dd><dt>Systems</dt><dd>${esc(c.sys)}</dd></dl>
+  <h3>Signals</h3><ul>${c.sig.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="pitch"><b>Next: ${esc(c.pitch.replace(' & valuation',''))}</b><br>${esc(c.why)}</div>
+  <h3>Talking points</h3><ul>${c.tp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h3>Sources</h3><ul class="src">${c.src.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`;
+  dr.classList.add('on');pn.querySelector('.close').focus();if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+function shut(){dr.classList.remove('on');history.replaceState(null,'',location.pathname+location.search);if(last)last.focus()}
+document.getElementById('rows').addEventListener('click',e=>{const b=e.target.closest('.row');if(b)open(b.dataset.id)});
+dr.addEventListener('click',e=>{if(e.target.closest('[data-x]'))shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))shut()});
+const h=location.hash.slice(1);if(h)open(h);
+}
+</script>
+</body>
+</html>

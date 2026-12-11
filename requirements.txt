@@ -1,0 +1,4 @@
+requests>=2.31
+pypdf>=4.0
+# Only needed for --engine api (the default engine, claude-code, uses your Claude subscription instead):
+# anthropic>=0.40
