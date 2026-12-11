@@ -1,0 +1,381 @@
+{
+  "as_of": "2026-12-11",
+  "made_by": "Claude Code research run following RADAR.md. Oklahoma, Kern and Cherokee primary documents would not load (403/404, two tries each); their fields come only from search-engine summaries, labelled as such.",
+  "counties": {
+    "tulsa": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": 122624,
+      "total_value": null,
+      "term_start": "2026-07-01",
+      "term_end": "2027-06-30",
+      "auto_renews": false,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "Leisa Weintraub (order form contact)",
+      "risk": null,
+      "customer_since": "Feb 7, 2022 (CMF 20220182); renewed annually, e.g. May 28, 2024 (CMF 20240919)",
+      "systems": "Realware V6 (CAMA); clerk uses Eagle Recorder",
+      "display": {
+        "value": "$122,624 a year (Deeds, up to 36,000 documents)",
+        "decision": "Term ends Jun 30, 2027; renewal needs a new board approval"
+      },
+      "signals": [
+        "Each renewal is a fresh board vote: the 2026-27 renewal went on the Mar 16, 2026 BOCC agenda.",
+        "Front Desk: no public source found in this run (counties.json cites a LinkedIn post that search did not surface), so it is left out.",
+        "Assessor John Wright frames the annual valuation notice as outreach; 2026 senior freeze income limit is $90,300 (Value News, Mar 2026)."
+      ],
+      "pitch": "Appeals & valuation",
+      "why": "Five years of Deeds renewals show trust. Valuation notices and protests each spring are the next workload the office could hand off.",
+      "talking_points": [
+        "Start the FY27-28 renewal paperwork early so it reaches the board by March, as in 2026.",
+        "Ask how many valuation protests came in this year and how they are tracked.",
+        "Confirm whether Front Desk is in use; no public contract for it was found."
+      ],
+      "sources": [
+        {
+          "title": "Renewal memo and Deeds order form, Mar 2026 (CMF 20260456)",
+          "url": "https://www2.tulsacounty.org/media/tsknucs0/assessor-just-appraised-inc-cmf-20260456.pdf"
+        },
+        {
+          "title": "Amendment 1 memo and services order form, Jun 2024 (CMF 20241102)",
+          "url": "https://www2.tulsacounty.org/media/ndaha3fn/assessor-1-just-appraised-inc-cmf-20241102.pdf"
+        },
+        {
+          "title": "Services order form, Realware V6 integration, Nov 2024 (CMF 20242173)",
+          "url": "https://www2.tulsacounty.org/media/l1rb2m1z/assessor-just-appraised-order-form-cmf-20242173.pdf"
+        },
+        {
+          "title": "Value News: Property Assessments (Tulsa County Assessor), Mar 2026",
+          "url": "https://www.valuenews.com/property-assessments-news-article_6393"
+        }
+      ]
+    },
+    "okc": {
+      "products": [
+        "Portal & forms"
+      ],
+      "annual_value": null,
+      "total_value": null,
+      "term_start": null,
+      "term_end": null,
+      "auto_renews": null,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "Larry Stein, County Assessor",
+      "risk": null,
+      "customer_since": "Not confirmed in this run",
+      "systems": "Online Filing Portal built with Just Appraised (per search summary of the assessor site)",
+      "display": {
+        "value": "Not confirmed: Legistar pages refused access (403)",
+        "decision": "Contract dates not confirmed in this run",
+        "status": "Confirm dates"
+      },
+      "signals": [
+        "Both FY25-26 Legistar agenda pages and the Legistar API returned 403, and oklahomacounty.org dropped the connection, so no contract terms could be read.",
+        "2026 senior assessment freeze income limit rose to $99,000; applications were due Mar 15, 2026.",
+        "Net assessed value rose $567.7M (5.23%) in 2026, per the assessor (search summary)."
+      ],
+      "pitch": "Front Desk",
+      "why": "More seniors qualify for the freeze, so more calls and filings each spring. Front Desk handles that volume, and the portal relationship already exists.",
+      "talking_points": [
+        "First confirm the FY26-27 renewal status and amounts from the county's own records.",
+        "Ask how filing-season call volume compared after the freeze limit rose.",
+        "Offer Front Desk before the next March 15 filing deadline."
+      ],
+      "sources": [
+        {
+          "title": "Legistar item, Deeds renewal FY25-26 (did not load: 403)",
+          "url": "https://oklahomacounty.legistar.com/LegislationDetail.aspx?GUID=B78AA291-EBC5-4157-9AD2-807EDA276E38&ID=7405054&Options=&Search="
+        },
+        {
+          "title": "Legistar item, online filings renewal FY25-26 (did not load: 403)",
+          "url": "https://oklahomacounty.legistar.com/LegislationDetail.aspx?From=RSS&ID=7405055&GUID=1D11CAC0-B497-4D55-98DE-842300221B63"
+        },
+        {
+          "title": "Assessor page naming Just Appraised for the Online Filing Portal (search-engine summary; page did not load)",
+          "url": "https://www.oklahomacounty.org/elected-offices/assessor/pageyear8068/3467/pagemonth8068/8"
+        },
+        {
+          "title": "Assessor release on the 2026 senior freeze (search-engine summary; page did not load)",
+          "url": "https://oklahomacounty.org/news/articleid/386/merry-christmas-%C2%A0increased-property-tax-savings-for-2026"
+        },
+        {
+          "title": "Citizen Portal: assessor reports 2026 net assessed value rise (secondary)",
+          "url": "https://citizenportal.ai/articles/9266048/Oklahoma/Oklahoma-County/Assessor-reports-5677M-rise-in-net-assessed-value-downtown-TIF-nearing-sunset"
+        }
+      ]
+    },
+    "santafe": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": 43620,
+      "total_value": 227006,
+      "term_start": "2026-07-01",
+      "term_end": "2027-06-30",
+      "auto_renews": true,
+      "notice_days": 60,
+      "price_increase_pct": 5,
+      "contact": "Isaiah Romero, County Assessor",
+      "risk": null,
+      "customer_since": "Agreement Dec 2021 (No. 2022-0072-AO); Amendment No. 5 signed Apr 30, 2026",
+      "systems": "CAMA exports shared by FTP folder (per SOW)",
+      "display": {
+        "value": "$43,620 this year (Jul 2026 to Jun 2027); +5% each renewal",
+        "decision": "Auto-renews Jul 1, 2027 unless notice by May 2, 2027"
+      },
+      "signals": [
+        "Renews automatically each year unless either side gives 60 days' written notice; fees rise 5% per renewal.",
+        "The county site lists Assessor Isaiah Romero's term as 2023-2026, so a new term starts in January 2027.",
+        "2026 legislation expanded the disabled veterans' property tax exemption (assessor release, May 2026)."
+      ],
+      "pitch": "Front Desk",
+      "why": "Deeds-only since 2021 and auto-renewing. A new assessor term and an expanded exemption both mean more taxpayer questions.",
+      "talking_points": [
+        "Introduce the account team to whoever holds the assessor's office from January 2027.",
+        "Bundle Front Desk into the July 2027 renewal so it rides the same paperwork.",
+        "Flag the 5% increase (about $45,800) well before the May notice date."
+      ],
+      "sources": [
+        {
+          "title": "Amendment No. 5, Deeds order form and SOW, 2026",
+          "url": "https://www.santafecountynm.gov/documents/sunshine_contracts/2022-0072-AO_Amendment_5_Just_Appraised_Fully_Executed.pdf"
+        },
+        {
+          "title": "Assessor's office: key updates for property owners in 2026",
+          "url": "https://www.santafecountynm.gov/news/detail/santa-fe-county-assessors-office-unveils-key-updates-for-property-owners-in-2026"
+        },
+        {
+          "title": "Santa Fe County Assessor home page (term 2023-2026)",
+          "url": "https://www.santafecountynm.gov/assessor"
+        }
+      ]
+    },
+    "kern": {
+      "products": [
+        "Front Desk"
+      ],
+      "annual_value": 189800,
+      "total_value": 554400,
+      "term_start": "2026-08-09",
+      "term_end": "2029-08-08",
+      "auto_renews": null,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "Laura Avila, Assessor-Recorder",
+      "risk": null,
+      "customer_since": "Aug 9, 2022 (agreement #445-2022), per search summary",
+      "systems": "Assessment workflow plus Front Desk Cases Platform (per search summary)",
+      "display": {
+        "value": "$189,800 in FY26-27; not-to-exceed $554,400 over 3 years (search summary)",
+        "decision": "Agreement runs Aug 9, 2026 to Aug 8, 2029 (search summary)",
+        "status": "Confirm dates"
+      },
+      "signals": [
+        "Sep 1, 2026 board agenda: retroactive sole-source agreement for assessment workflow plus Front Desk, through Aug 8, 2029 (search summary; the PDF now returns 404).",
+        "Assessor-Recorder Laura Avila's term ends Jan 4, 2027; the seat was on the 2026 ballot.",
+        "Renewal clause, notice period and whether Deeds is included could not be read from the source."
+      ],
+      "pitch": "Appeals & valuation",
+      "why": "Kern just added Front Desk. Appeals and valuation is the remaining core product it is not shown to own.",
+      "talking_points": [
+        "Get the signed agreement and record the renewal and notice terms.",
+        "Send next year's order form well ahead of Aug 9 so it is not retroactive again.",
+        "Confirm who leads the Assessor-Recorder office after the January 2027 term change."
+      ],
+      "sources": [
+        {
+          "title": "Board letter, Sep 1, 2026 (search-engine summary; PDF returns 404)",
+          "url": "https://itsapps.kerncounty.com/clerk/minutes/bosagenda/2592472/2592486/2592491/2592638/2592640/2592640.1.pdf"
+        },
+        {
+          "title": "Ballotpedia: Laura Avila",
+          "url": "https://ballotpedia.org/Laura_Avila"
+        }
+      ]
+    },
+    "humboldt": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": 43697,
+      "total_value": 131108,
+      "term_start": "2025-07-01",
+      "term_end": "2028-06-30",
+      "auto_renews": true,
+      "notice_days": 60,
+      "price_increase_pct": 2,
+      "contact": "Howard Lahaie (order form contact; outgoing Assessor)",
+      "risk": null,
+      "customer_since": "Jul 2023 (board item 23-974); renewed Jul 22, 2025 (25-855)",
+      "systems": "Megabyte Property Tax Software (MPTS)",
+      "display": {
+        "value": "$43,697 this year (Jul 2026 to Jun 2027); $131,108 over 3 years",
+        "decision": "Term ends Jun 30, 2028; then renews yearly unless 60 days' notice"
+      },
+      "signals": [
+        "Assessor Howard Lahaie is stepping down after one term; deputy assessor Audrey Hanks ran for the seat in 2026.",
+        "The office warned its E-File Portal may go offline from Apr 24, 2026 over the vendor's ADA compliance issues.",
+        "The 2023 board item says the software let the office leave a Property Transfer Assistant post unfilled."
+      ],
+      "pitch": "Portal & forms",
+      "why": "Their current e-file portal has an ADA problem with its vendor. Just Appraised already integrates with their Megabyte system.",
+      "talking_points": [
+        "Ask whether the E-File Portal went offline in April and what replaced it.",
+        "Meet the incoming assessor early; the contract runs to 2028, so the relationship matters more than the renewal date.",
+        "Use the staff-time savings from the 2023 board item as the case for adding a portal."
+      ],
+      "sources": [
+        {
+          "title": "Board item 25-855, Jul 22, 2025",
+          "url": "https://lostcoastoutpost.com/loco-media/loco-media/agendizer/attachment/19769/0.pdf"
+        },
+        {
+          "title": "Deeds order form, Jul 2025",
+          "url": "https://lostcoastoutpost.com/loco-media/loco-media/agendizer/attachment/19770/1.pdf"
+        },
+        {
+          "title": "Board item 23-974, original agreement, Jul 2023",
+          "url": "https://LostCoastOutpost.com/loco-media/loco-media/agendizer/attachment/7560/0.pdf"
+        },
+        {
+          "title": "Lost Coast Outpost: two candidates vie to become assessor, Mar 2026",
+          "url": "https://lostcoastoutpost.com/2026/mar/13/two-candidates-vie-become-humboldt-countys-next-as"
+        }
+      ]
+    },
+    "fauquier": {
+      "products": [
+        "Appeals & valuation",
+        "Portal & forms"
+      ],
+      "annual_value": 30000,
+      "total_value": null,
+      "term_start": "2025-07-01",
+      "term_end": "2028-06-30",
+      "auto_renews": true,
+      "notice_days": 60,
+      "price_increase_pct": null,
+      "contact": "Eric Maybach (order form contact; Commissioner of the Revenue)",
+      "risk": null,
+      "customer_since": "SaaS agreement Jun 30, 2022; Valuation order form effective Apr 1, 2025",
+      "systems": "CAMA integration, one way (pull only)",
+      "display": {
+        "value": "$30,000 this year (Jul 2026 to Jun 2027), same in FY27-28",
+        "decision": "Initial Term Three ends Jun 30, 2028; then renews yearly unless 60 days' notice"
+      },
+      "signals": [
+        "Bought Valuation: internal appeals and valuation tools plus a taxpayer portal for online forms. No Deeds.",
+        "The 2026 reassessment raised total assessed value 22.3% and taxable value 26.8% (FY2027 adopted budget).",
+        "The county's server did not respond in this run; the order form was read from an Internet Archive copy saved May 15, 2026."
+      ],
+      "pitch": "Deeds",
+      "why": "The only account here without Deeds. The integration and relationship already exist, and reassessment years bring ownership-change volume.",
+      "talking_points": [
+        "Ask how deeds and ownership changes are processed today.",
+        "Price Deeds to start Jul 1, 2027 with the next license fee.",
+        "The SOW commits Fauquier to introduce Just Appraised to 10 Virginia counties: ask how that is going."
+      ],
+      "sources": [
+        {
+          "title": "Valuation order form and SOW, 2025 (county URL did not respond)",
+          "url": "https://pubapp.fauquiercounty.gov/documents/departments/Procurement/AwardedContracts/JustAppraisedSAAS.pdf"
+        },
+        {
+          "title": "Same order form, Internet Archive copy of May 15, 2026 (the copy read)",
+          "url": "https://web.archive.org/web/20260515073635/https://pubapp.fauquiercounty.gov/documents/departments/Procurement/AwardedContracts/JustAppraisedSAAS.pdf"
+        },
+        {
+          "title": "Fauquier County FY 2027 adopted budget",
+          "url": "https://www.fauquiercounty.gov/government/departments-a-g/county-administration/fy-2027-adopted-budget"
+        }
+      ]
+    },
+    "cherokee": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": null,
+      "total_value": 168475,
+      "term_start": null,
+      "term_end": null,
+      "auto_renews": null,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "Steve Swindell, Chief Appraiser",
+      "risk": null,
+      "customer_since": "Initial five-year term (dates not found)",
+      "systems": "Deed processing for the Tax Assessor's Mapping Department",
+      "display": {
+        "value": "$168,475 for a 3-year extension (search summary; no yearly figure)",
+        "decision": "Extension on the Apr 21, 2026 agenda; end date not found",
+        "status": "Confirm dates"
+      },
+      "signals": [
+        "A three-year, $168,475 extension of the deed processing agreement was on the Apr 21, 2026 agenda; CivicIQ listed it as pending (search summary; page returns 403).",
+        "Georgia county: deed access may depend on GSCCCA, the dependency that hurt White County in July 2026."
+      ],
+      "pitch": "Front Desk",
+      "why": "A fresh three-year commitment on Deeds alone leaves room for a second product once the dates are confirmed.",
+      "talking_points": [
+        "Confirm the extension was approved and record its real start and end dates.",
+        "Check that Just Appraised's GSCCCA deed access in Cherokee is secure.",
+        "Pitch Front Desk once the extension is on file."
+      ],
+      "sources": [
+        {
+          "title": "CivicIQ summary of Apr 21, 2026 agenda (contract aggregator; read via search-engine summary, page returns 403)",
+          "url": "https://civiciq.com/public-contract/26215435-7076-483d-a92f-62f1069f0370"
+        },
+        {
+          "title": "County news on the original agreement (did not load: 403)",
+          "url": "https://www.cherokeecountyga.gov/Communications/media.php?storyID=201"
+        },
+        {
+          "title": "Chief Appraiser bio, Cherokee County Tax Assessor",
+          "url": "https://cherokeecountyga.gov/Tax-Assessors-Office/Chief-Appraiser-Bio"
+        }
+      ]
+    },
+    "white": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": null,
+      "total_value": null,
+      "term_start": null,
+      "term_end": null,
+      "auto_renews": null,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "Bryan Payne, Chief Appraiser",
+      "risk": "Clerk of Court denied Just Appraised access to GSCCCA; staff must download deeds manually",
+      "customer_since": "Contracted to speed the transfer-by-deed process for the tax digest (date not stated)",
+      "systems": "Deeds pulled from GSCCCA (access now denied)",
+      "display": {
+        "value": "Not in the public record",
+        "decision": "Contract dates not in the public record",
+        "status": "At risk"
+      },
+      "signals": [
+        "Jul 8, 2026 minutes: the Clerk of Court denied GSCCCA access to Just Appraised; a staff member now downloads deeds by hand.",
+        "The minutes say the process is still faster, but the change \"greatly impacts the efficiency of the service\"."
+      ],
+      "pitch": "Save the account",
+      "why": "The product works only with a manual step now. If access is not restored, the value case weakens before any renewal.",
+      "talking_points": [
+        "Customer success call: what would it take for the Clerk of Court to restore access?",
+        "Offer to reduce the manual download step in the meantime.",
+        "Check every other Georgia Deeds customer for the same GSCCCA dependency."
+      ],
+      "sources": [
+        {
+          "title": "Board of Assessors minutes, Jul 8, 2026",
+          "url": "https://www.whitecountyga.gov/DocumentCenter/View/3638/July-8-Regular-Meeting-Minutespdf"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "as_of": "2026-12-10",
+  "made_by": "Claude (hand-checked reference run, same method as RADAR.md)",
+  "counties": {
+    "tulsa": {
+      "products": [
+        "Deeds",
+        "Front Desk"
+      ],
+      "annual_value": 122624,
+      "total_value": null,
+      "term_start": "2026-07-01",
+      "term_end": "2027-06-30",
+      "auto_renews": false,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "John A. Wright, County Assessor (elected)",
+      "risk": null,
+      "customer_since": "Feb 7, 2022; renewed every year",
+      "systems": "Not stated in the documents",
+      "display": {
+        "value": "$122,624 a year (Deeds, up to 36,000 documents)",
+        "decision": "Term ends Jun 30, 2027"
+      },
+      "deadline": {
+        "date": "2027-03-15",
+        "label": "Board approval (last renewal approved Mar 16, 2026)"
+      },
+      "signals": [
+        "Valuation notices land in January and February, the season local press calls the \u201cGreat Homeowner Freakout\u201d.",
+        "Front Desk added in 2026, announced by a Just Appraised staff post on LinkedIn (no public contract found)."
+      ],
+      "pitch": "Appeals & valuation",
+      "why": "They already trust Deeds and just added Front Desk. Appeals is the next pain each spring when notices go out.",
+      "talking_points": [
+        "Five years of Deeds renewals with no gap: start the FY27-28 paperwork by February so it is on the March agenda.",
+        "Ask how many valuation appeals came in this spring and how they are tracked today.",
+        "Front Desk is new: check usage at 60 days before pitching anything else."
+      ],
+      "sources": [
+        {
+          "title": "Renewal memo, Mar 2026 (CMF 20260456)",
+          "url": "https://www2.tulsacounty.org/media/tsknucs0/assessor-just-appraised-inc-cmf-20260456.pdf"
+        },
+        {
+          "title": "Tulsa Flyer: how property taxes are set, Feb 2026",
+          "url": "https://tulsaflyer.org/2026/02/06/government/post/how-oklahoma-property-taxes-are-calculated/"
+        },
+        {
+          "title": "Value News: Tulsa County Assessor, Mar 2026",
+          "url": "https://www.valuenews.com/property-assessments-news-article_6393"
+        }
+      ]
+    },
+    "okc": {
+      "products": [
+        "Deeds",
+        "Portal & forms"
+      ],
+      "annual_value": 211365,
+      "total_value": null,
+      "term_start": "2025-07-01",
+      "term_end": "2026-06-30",
+      "auto_renews": false,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "Larry Stein, County Assessor (elected)",
+      "risk": null,
+      "customer_since": "Annual contracts; latest found FY25-26",
+      "systems": "Not stated in the documents",
+      "display": {
+        "value": "$116,865 Deeds + $94,500 online filings (FY25-26)",
+        "decision": "Last term found ended Jun 30, 2026",
+        "status": "Check renewal"
+      },
+      "signals": [
+        "No FY26-27 renewal found in search. The county runs Legistar, so the script can query it directly to confirm.",
+        "For 2026 the senior assessment freeze income limit rose to $99,000, widening who can file."
+      ],
+      "pitch": "Front Desk",
+      "why": "More eligible seniors means more calls and filings before the March 15 deadline. Front Desk answers them from the office\u2019s own rules.",
+      "talking_points": [
+        "First, confirm the FY26-27 renewal was approved and record it in Salesforce.",
+        "Two products and the largest annual value in this demo: worth an executive check-in.",
+        "Lead with filing season: Front Desk live before January."
+      ],
+      "sources": [
+        {
+          "title": "Legistar 2025-1982: Deeds renewal",
+          "url": "https://oklahomacounty.legistar.com/LegislationDetail.aspx?GUID=B78AA291-EBC5-4157-9AD2-807EDA276E38&ID=7405054&Options=&Search="
+        },
+        {
+          "title": "Legistar 2025-1983: online filings renewal",
+          "url": "https://oklahomacounty.legistar.com/LegislationDetail.aspx?From=RSS&ID=7405055&GUID=1D11CAC0-B497-4D55-98DE-842300221B63"
+        },
+        {
+          "title": "Assessor release on the 2026 senior freeze",
+          "url": "https://oklahomacounty.org/news/articleid/386/merry-christmas-%C2%A0increased-property-tax-savings-for-2026"
+        }
+      ]
+    },
+    "santafe": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": 43620,
+      "total_value": null,
+      "term_start": "2026-07-01",
+      "term_end": "2027-06-30",
+      "auto_renews": true,
+      "notice_days": 60,
+      "price_increase_pct": 5,
+      "contact": "Isaiah Romero, County Assessor",
+      "risk": null,
+      "customer_since": "Dec 2021; Amendment No. 5 effective Jul 1, 2026",
+      "systems": "Data shared by FTP folder (per order form)",
+      "display": {
+        "value": "$43,620 a year; rises 5% each renewal",
+        "decision": "Auto-renews Jul 1, 2027"
+      },
+      "signals": [
+        "Auto-renews yearly unless either side gives 60 days\u2019 notice.",
+        "Next term at +5% would be about $45,800."
+      ],
+      "pitch": "Front Desk",
+      "why": "Deeds-only for five years. A steady, auto-renewing account is the safest place to add a second product.",
+      "talking_points": [
+        "Bundle Front Desk into the July 2027 renewal so it rides the same approval.",
+        "Ask how the office handles phone and walk-in volume during protest season.",
+        "Confirm the 5% increase is expected, before May 1."
+      ],
+      "sources": [
+        {
+          "title": "Amendment No. 5 and Deeds order form, 2026",
+          "url": "https://www.santafecountynm.gov/documents/sunshine_contracts/2022-0072-AO_Amendment_5_Just_Appraised_Fully_Executed.pdf"
+        }
+      ]
+    },
+    "kern": {
+      "products": [
+        "Deeds",
+        "Front Desk"
+      ],
+      "annual_value": 189800,
+      "total_value": 554400,
+      "term_start": "2026-08-09",
+      "term_end": "2027-08-08",
+      "auto_renews": true,
+      "notice_days": 60,
+      "price_increase_pct": null,
+      "contact": "Laura Avila, Assessor-Recorder",
+      "risk": null,
+      "customer_since": "Aug 9, 2022 (#445-2022); renewed Aug 9, 2026 to Aug 8, 2029",
+      "systems": "Deeds plus sales verification workflow",
+      "display": {
+        "value": "$189,800 in FY26-27, then $182,300 a year (cap $554,400)",
+        "decision": "Year 1 ends Aug 8, 2027"
+      },
+      "signals": [
+        "The 2026 renewal went to the board retroactively, because the renewal order form arrived late.",
+        "Front Desk added for the Assessor and Recorder, unlimited users; Deeds capacity 39,000 documents a year."
+      ],
+      "pitch": "Appeals & valuation",
+      "why": "Kern just expanded to Front Desk. Of the core products, appeals and valuation is the one it doesn\u2019t have yet.",
+      "talking_points": [
+        "Process fix: send the order form 90 days before Aug 9, so next year is not retroactive.",
+        "Track Front Desk adoption across both departments before the June notice date.",
+        "Ask how assessment appeals are logged today."
+      ],
+      "sources": [
+        {
+          "title": "Board letter, Sep 1, 2026: retroactive renewal and Front Desk",
+          "url": "https://itsapps.kerncounty.com/clerk/minutes/bosagenda/2592472/2592486/2592491/2592638/2592640/2592640.1.pdf"
+        }
+      ]
+    },
+    "humboldt": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": 43697,
+      "total_value": 131108,
+      "term_start": "2025-07-01",
+      "term_end": "2028-06-30",
+      "auto_renews": true,
+      "notice_days": null,
+      "price_increase_pct": 2,
+      "contact": "Assessor\u2019s office (order form contact: Howard Lahaie)",
+      "risk": null,
+      "customer_since": "Jul 2023; renewed Jul 22, 2025",
+      "systems": "Megabyte Property Tax Software (MPTS)",
+      "display": {
+        "value": "$43,697 this year (Jul 2026 to Jun 2027); $131,108 over the 3 years",
+        "decision": "Term ends Jun 30, 2028; then renews yearly"
+      },
+      "signals": [
+        "The board approved the renewal to avoid a change-of-ownership backlog.",
+        "Integrated with Megabyte MPTS, a common system in smaller California counties."
+      ],
+      "pitch": "Front Desk",
+      "why": "Locked in to 2028 and small-staffed. Front Desk saves the same people time on calls.",
+      "talking_points": [
+        "No renewal pressure: a good account for a Front Desk pilot or case study.",
+        "The Megabyte integration is a reference for other Megabyte counties.",
+        "Ask whether backlog has fallen since 2023 and use the number."
+      ],
+      "sources": [
+        {
+          "title": "Board item 25-855, Jul 22, 2025",
+          "url": "https://lostcoastoutpost.com/loco-media/loco-media/agendizer/attachment/19769/0.pdf"
+        },
+        {
+          "title": "Deeds order form, Jul 2025",
+          "url": "https://lostcoastoutpost.com/loco-media/loco-media/agendizer/attachment/19770/1.pdf"
+        },
+        {
+          "title": "Original agreement, Jul 2023",
+          "url": "https://LostCoastOutpost.com/loco-media/loco-media/agendizer/attachment/7560/0.pdf"
+        }
+      ]
+    },
+    "fauquier": {
+      "products": [
+        "Appeals & valuation",
+        "Portal & forms"
+      ],
+      "annual_value": 30000,
+      "total_value": null,
+      "term_start": "2025-07-01",
+      "term_end": "2028-06-30",
+      "auto_renews": true,
+      "notice_days": 60,
+      "price_increase_pct": null,
+      "contact": "Order form contact: Eric Maybach",
+      "risk": null,
+      "customer_since": "Jun 30, 2022; Valuation order form Apr 1, 2025",
+      "systems": "CAMA integration, pull only",
+      "display": {
+        "value": "$30,000 a year (FY26-27 and FY27-28)",
+        "decision": "Term three ends Jun 30, 2028; then renews yearly"
+      },
+      "signals": [
+        "Bought Valuation (internal appeals and valuation tools with a taxpayer portal), not Deeds.",
+        "One-way CAMA integration: data is pulled, nothing written back."
+      ],
+      "pitch": "Deeds",
+      "why": "The only account here without Deeds, Just Appraised\u2019s core product. The relationship and integration already exist.",
+      "talking_points": [
+        "Ask how deeds and ownership changes are processed today.",
+        "Price Deeds to start Jul 1, 2027, alongside the next license fee.",
+        "Use Humboldt or Tulsa as references."
+      ],
+      "sources": [
+        {
+          "title": "Valuation order form and SOW, 2025",
+          "url": "https://pubapp.fauquiercounty.gov/documents/departments/Procurement/AwardedContracts/JustAppraisedSAAS.pdf"
+        }
+      ]
+    },
+    "cherokee": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": null,
+      "total_value": 168475,
+      "term_start": null,
+      "term_end": null,
+      "auto_renews": null,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "Steve Swindell, Chief Appraiser",
+      "risk": null,
+      "customer_since": "Original 5-year term, up to $259,000; extension on Apr 21, 2026 agenda",
+      "systems": "Not stated",
+      "display": {
+        "value": "$168,475 over 3 years (about $56,200 a year)",
+        "decision": "3-year extension from 2026; exact end date not in the public summary",
+        "status": "Confirm dates"
+      },
+      "signals": [
+        "Extension supports the Tax Assessor\u2019s Mapping Department and timely completion of the tax digest.",
+        "Georgia county: Deeds may depend on GSCCCA deed access, the same issue now hurting White County."
+      ],
+      "pitch": "Front Desk",
+      "why": "A fresh three-year commitment on Deeds alone: the relationship is secure, so there is room to add a second product.",
+      "talking_points": [
+        "Get the signed extension and record the real end date.",
+        "Check GSCCCA access is secure before it becomes a White County problem.",
+        "Pitch Front Desk once dates are confirmed."
+      ],
+      "sources": [
+        {
+          "title": "CivicIQ summary of Apr 21, 2026 agenda",
+          "url": "https://civiciq.com/public-contract/26215435-7076-483d-a92f-62f1069f0370"
+        },
+        {
+          "title": "County news: original 5-year agreement",
+          "url": "https://www.cherokeecountyga.gov/Communications/media.php?storyID=201"
+        }
+      ]
+    },
+    "white": {
+      "products": [
+        "Deeds"
+      ],
+      "annual_value": null,
+      "total_value": null,
+      "term_start": null,
+      "term_end": null,
+      "auto_renews": null,
+      "notice_days": null,
+      "price_increase_pct": null,
+      "contact": "Bryan Payne, Chief Appraiser",
+      "risk": "Clerk of Court denied Just Appraised access to GSCCCA; staff download deeds manually",
+      "customer_since": "Contracted to speed deed processing for the tax digest",
+      "systems": "Deeds pulled from GSCCCA (now blocked)",
+      "display": {
+        "value": "Not in the public record",
+        "decision": "Contract dates not in the public record",
+        "status": "At risk"
+      },
+      "signals": [
+        "Jul 8, 2026: the Clerk of Court denied Just Appraised access to GSCCCA.",
+        "Staff now download deeds by hand; minutes say this \u201cgreatly impacts the efficiency of the service\u201d."
+      ],
+      "pitch": "Save the account",
+      "why": "The product still works but with a manual step. If nothing changes, the value case weakens before renewal.",
+      "talking_points": [
+        "Customer success call this month: what would restore access?",
+        "Offer to automate the manual download step in the meantime.",
+        "Check every other Georgia Deeds customer for the same dependency."
+      ],
+      "sources": [
+        {
+          "title": "Board of Assessors minutes, Jul 8, 2026",
+          "url": "https://www.whitecountyga.gov/DocumentCenter/View/3638/July-8-Regular-Meeting-Minutespdf"
+        }
+      ]
+    }
+  }
+}
