@@ -4,7 +4,7 @@ A small tool that reads **public county board documents** to track a govtech ven
 
 Built as a demo for the Just Appraised GTM Engineer role, on 8 existing customers.
 
-**Live demo:** [docs/index.html](docs/index.html) (GitHub Pages link: `https://<your-username>.github.io/renewal-radar/`)
+**Live demo:** [docs/index.html](docs/index.html) (GitHub Pages link: https://sidd74367.github.io/renewal-radar/)
 
 ## Why
 
@@ -33,7 +33,7 @@ counties.json ──► 1 Find ──► 2 Read ──► 3 Flag ──► 4 Bri
 ## Run it (free on a Claude Pro or Max plan)
 
 ```bash
-git clone https://github.com/<your-username>/renewal-radar && cd renewal-radar
+git clone https://github.com/Sidd74367/renewal-radar && cd renewal-radar
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
