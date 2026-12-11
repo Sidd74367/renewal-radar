@@ -1,10 +1,15 @@
 """Renewal radar.
 
-  python run.py build                       # find -> read -> flag -> brief -> output, using Claude Code
-  python run.py build --engine api          # same, using an Anthropic API key
-  python run.py build --engine replay       # no AI calls: uses the hand-checked answers in golden.json
-  python run.py eval                        # score the AI's contract reading against golden.json
-  python run.py build --only kern,tulsa     # just some counties
+The research (find and read each county's contracts, write the briefs) is done by Claude Code
+following RADAR.md. This script does the parts that must be exact.
+
+  python run.py build --research research/demo-2026-12-10.json            # flags, page data, Salesforce files
+  python run.py build --research research/<date>.json --publish          # also update docs/data.js (the live page)
+  python run.py eval  --research research/<date>.json                    # score a research run vs golden.json
+
+Scheduled mode (no person in the loop, e.g. a weekly job on a server):
+  python run.py auto                    # fetch documents itself, Claude Code reads them
+  python run.py auto --engine api       # same with ANTHROPIC_API_KEY
 """
 from __future__ import annotations
 
@@ -13,85 +18,79 @@ import json
 from datetime import date
 from pathlib import Path
 
-from radar import PRODUCTS, sources
-from radar.brief import news, write_brief
-from radar.extract import extract, merge
+from radar import PRODUCTS
 from radar.flags import flag
 from radar.output import write_all
 
-GOLDEN = json.loads(Path("golden.json").read_text())
+FIELDS = ["products", "annual_value", "term_end", "auto_renews", "notice_days"]
 
 
-def read_county(county: dict, engine: str, add_known: bool = True) -> dict:
-    if engine == "replay":
-        rec = dict(GOLDEN[county["id"]])
-        rec["sources"] = county.get("docs", [])
-    else:
-        docs = sources.find(county)
-        print(f"  found {len(docs)} document(s) naming the vendor")
-        recs = []
-        for d in docs:
-            try:
-                recs.append(extract(d, county["name"], engine))
-            except SystemExit:
-                raise
-            except Exception as e:  # unreadable reply or failed call: skip this document, don't invent data
-                print(f"  ! skipped {d.url} ({type(e).__name__}: {str(e)[:200]})")
-        rec = merge(recs)
-    owned = set(rec.get("products") or []) | (set(county.get("known_products", [])) if add_known else set())
-    rec["products"] = [p for p in PRODUCTS if p in owned]
-    return {"id": county["id"], "name": county["name"], "state": county["state"], **rec}
+def load_research(path: str) -> dict:
+    return json.loads(Path(path).read_text())["counties"]
 
 
 def build(args) -> None:
     counties = json.loads(Path(args.counties).read_text())
-    if args.only:
-        keep = set(args.only.split(","))
-        counties = [c for c in counties if c["id"] in keep]
+    research = load_research(args.research)
     today = date.fromisoformat(args.today) if args.today else date.today()
     rows = []
     for c in counties:
-        print(f"- {c['name']}, {c['state']}")
-        row = flag(read_county(c, args.engine), today)
-        if args.engine != "replay" and not args.no_briefs:
-            try:
-                row["brief"] = write_brief(row, news(c.get("news_query", c["name"])), args.engine)
-            except Exception as e:  # no brief is better than a made-up one
-                print(f"  ! brief skipped ({type(e).__name__}: {str(e)[:200]})")
+        if c["id"] not in research:
+            print(f"- {c['name']}: not in this research file, skipped")
+            continue
+        row = flag({"id": c["id"], "name": c["name"], "state": c["state"], **research[c["id"]]}, today)
         rows.append(row)
-        print(f"  {row['status']:>5} | ends {row.get('term_end') or 'unknown'} | gaps: {', '.join(row['gaps'])}")
-    write_all(rows, Path(args.out))
-    print(f"\nWrote {args.out}/radar.json, data.js, salesforce_accounts.csv, salesforce_opportunities.csv")
+        print(f"- {c['name']:<17} {row['status']:>5} | ends {row.get('term_end') or 'unknown':<10} | gaps: {', '.join(row['gaps'])}")
+    write_all(rows, Path(args.out), publish=args.publish)
+    print(f"\nWrote {args.out}/: radar.json, data.js, salesforce_accounts.csv, salesforce_opportunities.csv"
+          + (" (and docs/data.js)" if args.publish else ""))
+
+
+def _same(field, got, want):
+    if field == "products":
+        return sorted(got or []) == sorted(want or [])
+    return got == want
 
 
 def evaluate(args) -> None:
-    """How often does the AI read each field the same way a person did?"""
-    counties = json.loads(Path(args.counties).read_text())
-    fields = ["products", "annual_value", "term_end", "auto_renews", "notice_days"]
-    hits = {f: 0 for f in fields}
-    n = 0
-    for c in counties:
-        # score only what was read from documents, not products added by hand in counties.json
-        got, want = read_county(c, args.engine, add_known=False), GOLDEN[c["id"]]
-        n += 1
-        for f in fields:
-            ok = sorted(got.get(f) or []) == sorted(want.get(f) or []) if f == "products" else got.get(f) == want.get(f)
-            hits[f] += ok
-            if not ok:
-                print(f"  {c['id']:>9} {f}: got {got.get(f)!r}, expected {want.get(f)!r}")
-    print("\nField accuracy vs hand-checked answers:")
-    for f in fields:
-        print(f"  {f:<14} {hits[f]}/{n}")
+    """How often does a research run read each field the same way the hand check did?"""
+    golden = {k: v for k, v in json.loads(Path("golden.json").read_text()).items() if not k.startswith("_")}
+    research = load_research(args.research)
+    hits, total = {f: 0 for f in FIELDS}, 0
+    for cid, want in golden.items():
+        got = research.get(cid)
+        if got is None:
+            print(f"  {cid:>9}: missing from research file")
+            continue
+        total += 1
+        for f in FIELDS:
+            if _same(f, got.get(f), want.get(f)):
+                hits[f] += 1
+            else:
+                print(f"  {cid:>9} {f}: research {got.get(f)!r} vs golden {want.get(f)!r}")
+    print(f"\nField accuracy vs hand-checked answers ({total} counties):")
+    for f in FIELDS:
+        print(f"  {f:<14} {hits[f]}/{total}")
+    print(f"  {'overall':<14} {sum(hits.values())}/{total * len(FIELDS)}")
+
+
+def auto(args) -> None:
+    """Scheduled mode: fetch documents and read them without a person. Writes a research file."""
+    from radar.auto import run_auto
+
+    path = run_auto(json.loads(Path(args.counties).read_text()), args.engine, args.only)
+    print(f"\nWrote {path}. Next: python run.py build --research {path}")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["build", "eval"])
-    ap.add_argument("--engine", choices=["claude-code", "api", "replay"], default="claude-code")
+    ap.add_argument("command", choices=["build", "eval", "auto"])
+    ap.add_argument("--research", default="research/demo-2026-12-10.json")
     ap.add_argument("--counties", default="counties.json")
-    ap.add_argument("--only", help="comma-separated county ids")
     ap.add_argument("--out", default="out")
-    ap.add_argument("--today", help="pretend today is YYYY-MM-DD (for repeatable demos)")
-    ap.add_argument("--no-briefs", action="store_true", help="skip news and briefs")
+    ap.add_argument("--today", help="pretend today is YYYY-MM-DD (repeatable demos)")
+    ap.add_argument("--publish", action="store_true", help="also write docs/data.js for the live page")
+    ap.add_argument("--engine", choices=["claude-code", "api"], default="claude-code", help="auto mode only")
+    ap.add_argument("--only", help="auto mode only: comma-separated county ids")
     a = ap.parse_args()
-    build(a) if a.command == "build" else evaluate(a)
+    {"build": build, "eval": evaluate, "auto": auto}[a.command](a)
